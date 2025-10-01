@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <title>Frontend Mentor | Contact form</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+</head>
+<body>
+  <div class="container">
+      <p class="title">Contact Us</p>
+    <div class="form-names" id="names">
+    <p>First Name</p>
+    <p>Last Name</p>
+    </div>
+    <div class="form"> 
+    <input type="text">
+      <input type="text">
+  </div>
+  <div class="form-email" id="email">
+   <p>Email Address</p>
+    <input type="email">
+  </div>
+  <div class="form-querytype">
+   <p>Query Type</p>
+   <div class="form-querytype-inputs">
+    <div class="input-1">
+   <input type="radio" name="querytype">
+      <p>General Enquiry</p>
+  </div>
+    <div class="input-2">
+   <input type="radio" name="querytype" placeholder="Support Request">
+      <p>Support Request</p>
+  </div></div>
+  <!-- General Enquiry
+   Support Request
+    Please select a query type -->
+  </div>
+  <div class="form-message" id="message">
+   <p>Message</p>
+   <input type="text">
+  
+    <div class="checkbox">
+    <input type="checkbox" id="consent">
+        <p>I consent to being contacted by the team</p>
+    </div>
+   <!---I consent to being contacted by the team
+   To submit this form, please consent to being contacted -->
+  </div>
+   <div class="submit-container">
+   <button class="submit">Submit</button>
+  </div>
+   <!--- Message Sent!
+   Thanks for completing the form. We'll be in touch soon!-->  
+  </div>
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io/challenges/contact-form--G-hYlqKJj">Frontend Mentor</a>. 
+    Coded by <a href="https://www.frontendmentor.io/profile/MatheusMaxs">Matheus Maxs</a>.
+  </div>
+
+    <p id="successMessage" style="display:none; color:green; font-weight:bold;">
+  ✅ Message Sent! Thanks for completing the form. We'll be in touch soon!
+</p>
+  <script>
+  document.getElementById("submitBtn").addEventListener("click", function() {
+  // pega os campos
+  let Names = document.getElementById("names").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let message = document.getElementById("message").value.trim();
+  let consent = document.getElementById("consent").checked;
+
+  // validações básicas (só pra exemplo)
+  if (!firstName || !lastName || !email || !message || !consent) {
+    alert("⚠️ Preencha todos os campos antes de enviar.");
+    return;
+  }
+
+  // Mostra a mensagem de sucesso
+  document.getElementById("successMessage").style.display = "block";
+
+  // Limpa os campos
+  document.getElementById("names").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("message").value = "";
+  document.getElementById("consent").checked = false;
+
+  // Reseta o radio para 'General'
+  document.querySelector("input[name='query'][value='General']").checked = true;
+});
+</script>
+</body>
+</html>
